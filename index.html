@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Melampiaskan Amarah</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(to bottom right, #f3e5f5, #e1bee7);
+      font-family: Arial, sans-serif;
+    }
+
+    h2 {
+      color: #6a1b9a;
+      margin-bottom: 20px;
+    }
+
+    .gamertag {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+      background: #6a1b9a;
+      padding: 5px 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+    }
+
+    .character {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: #ffcc80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0px 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .character.hurt {
+      background: #ef9a9a;
+      transform: scale(0.9);
+    }
+
+    .face {
+      transition: all 0.2s;
+    }
+
+    .normal {
+      content: "😐";
+    }
+
+    .hurt {
+      content: "😣";
+    }
+
+    .hint {
+      margin-top: 15px;
+      color: #6a1b9a;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h2>Melampiaskan Amarahmu 💢</h2>
+  <div class="gamertag">Javier</div>
+  <div class="character" id="character">
+    <div class="face" id="face">😐</div>
+  </div>
+  <div class="hint">Sentuh/klik karakter untuk melampiaskan!</div>
+
+  <script>
+    const character = document.getElementById('character');
+    const face = document.getElementById('face');
+
+    character.addEventListener('click', () => {
+      character.classList.add('hurt');
+      face.textContent = '😣';
+
+      // Balik lagi normal setelah 500ms
+      setTimeout(() => {
+        character.classList.remove('hurt');
+        face.textContent = '😐';
+      }, 500);
+    });
+  </script>
+</body>
+</html>
